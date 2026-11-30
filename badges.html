@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenQuest - Streak & Badges</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation bar ===== -->
+  <nav class="navbar navbar-expand sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ScreenQuest</a>
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">Challenges</a></li>
+        <li class="nav-item"><a class="nav-link active-link" href="badges.html">Badges</a></li>
+        <li class="nav-item ms-2">
+          <span class="user-tag" id="navUsername">User</span>
+        </li>
+        <li class="nav-item ms-2">
+          <button class="btn btn-sm btn-logout" onclick="logoutUser()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Intro ===== -->
+  <header class="intro">
+    <div class="container">
+      <h1>Streak and badges.</h1>
+      <p>Finish your daily goal and challenges to grow your streak and unlock milestones.</p>
+      <span class="day-tag">Day <span id="dayNumber">1</span> (demo day)</span>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- ===== Streak and badges ===== -->
+    <section id="streak">
+      <h2 class="section-title">Your progress</h2>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <div class="card box"><div class="card-body">
+            <div class="stat-label">Current streak</div>
+            <div class="stat-value"><span id="currentStreak">0</span> days</div>
+          </div></div>
+        </div>
+        <div class="col-6">
+          <div class="card box"><div class="card-body">
+            <div class="stat-label">Longest streak</div>
+            <div class="stat-value"><span id="longestStreak">0</span> days</div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Demo day control -->
+      <div class="card box mb-3"><div class="card-body">
+        <h3 class="card-heading">End the day (demo)</h3>
+        <p class="small-note">
+          This website has no real calendar tracking, so the button below pretends a day has passed.
+          A day counts as successful if you stayed within your goal <strong>and</strong> completed at least 3 challenges.
+          You must log some screen time on the Dashboard first.
+        </p>
+        <button class="btn btn-main" onclick="endDay()">End day</button>
+        <div class="message msg-ok mt-3 d-none" id="dayResult"></div>
+      </div></div>
+
+      <!-- Badges -->
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="badge-box locked" id="badge0">
+            <div class="badge-circle">1</div>
+            <div class="badge-title">1-day streak</div>
+            <div class="badge-status" id="badgeStatus0">Locked</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="badge-box locked" id="badge1">
+            <div class="badge-circle">3</div>
+            <div class="badge-title">3-day streak</div>
+            <div class="badge-status" id="badgeStatus1">Locked</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="badge-box locked" id="badge2">
+            <div class="badge-circle">7</div>
+            <div class="badge-title">7-day streak</div>
+            <div class="badge-status" id="badgeStatus2">Locked</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="badge-box locked" id="badge3">
+            <div class="badge-circle">14</div>
+            <div class="badge-title">14-day streak</div>
+            <div class="badge-status" id="badgeStatus3">Locked</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; 2026 ScreenQuest. Built with HTML, CSS, Bootstrap and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

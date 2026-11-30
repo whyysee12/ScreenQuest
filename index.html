@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenQuest - Dashboard</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation bar ===== -->
+  <nav class="navbar navbar-expand sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ScreenQuest</a>
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link active-link" href="index.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="challenges.html">Challenges</a></li>
+        <li class="nav-item"><a class="nav-link" href="badges.html">Badges</a></li>
+        <li class="nav-item ms-2">
+          <span class="user-tag" id="navUsername">User</span>
+        </li>
+        <li class="nav-item ms-2">
+          <button class="btn btn-sm btn-logout" onclick="logoutUser()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Intro ===== -->
+  <header class="intro">
+    <div class="container">
+      <h1>Take back your time.</h1>
+      <p>Set a daily goal and log your screen time.</p>
+      <span class="day-tag">Day <span id="dayNumber">1</span> (demo day)</span>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- ===== Dashboard ===== -->
+    <section id="dashboard">
+      <h2 class="section-title">Dashboard</h2>
+
+      <!-- Three summary cards -->
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <div class="card box"><div class="card-body">
+            <div class="stat-label">Daily goal</div>
+            <div class="stat-value" id="goalText">3h 0m</div>
+          </div></div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card box"><div class="card-body">
+            <div class="stat-label">Used today</div>
+            <div class="stat-value" id="usedText">0 min</div>
+          </div></div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card box"><div class="card-body">
+            <div class="stat-label" id="remainingLabel">Remaining</div>
+            <div class="stat-value" id="remainingText">3h 0m</div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <!-- Progress -->
+        <div class="col-12 col-lg-7">
+          <div class="card box h-100"><div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="card-heading mb-0">Today's progress</h3>
+              <span class="percent-text" id="percentText">0%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bar-ok" id="progressBar"></div>
+            </div>
+            <div class="message msg-ok" id="usageMessage"></div>
+          </div></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="col-12 col-lg-5">
+          <div class="card box h-100"><div class="card-body">
+            <h3 class="card-heading">Controls</h3>
+
+            <label class="form-label" for="goalInput">Change daily goal (minutes)</label>
+            <div class="input-group mb-3">
+              <input type="number" class="form-control" id="goalInput" placeholder="e.g. 120" min="1">
+              <button class="btn btn-main" onclick="setGoal()">Set goal</button>
+            </div>
+
+            <label class="form-label" for="usageInput">Log screen usage (minutes)</label>
+            <div class="input-group mb-3">
+              <input type="number" class="form-control" id="usageInput" placeholder="e.g. 45" min="1">
+              <button class="btn btn-main" onclick="logUsage()">Add</button>
+            </div>
+
+            <button class="btn btn-outline-main w-100" onclick="resetToday()">Reset today</button>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- Weekly chart -->
+      <div class="card box"><div class="card-body">
+        <h3 class="card-heading">Last 7 days (minutes)</h3>
+        <p class="small-note">Green = within goal, red = over goal. Days appear here when you press "End day" on the Badges page.</p>
+        <div class="week-chart">
+          <div class="week-col"><div class="week-value" id="barValue0"></div><div class="week-track"><div class="week-bar" id="bar0"></div></div><div class="week-label" id="barLabel0">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue1"></div><div class="week-track"><div class="week-bar" id="bar1"></div></div><div class="week-label" id="barLabel1">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue2"></div><div class="week-track"><div class="week-bar" id="bar2"></div></div><div class="week-label" id="barLabel2">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue3"></div><div class="week-track"><div class="week-bar" id="bar3"></div></div><div class="week-label" id="barLabel3">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue4"></div><div class="week-track"><div class="week-bar" id="bar4"></div></div><div class="week-label" id="barLabel4">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue5"></div><div class="week-track"><div class="week-bar" id="bar5"></div></div><div class="week-label" id="barLabel5">-</div></div>
+          <div class="week-col"><div class="week-value" id="barValue6"></div><div class="week-track"><div class="week-bar" id="bar6"></div></div><div class="week-label" id="barLabel6">-</div></div>
+        </div>
+      </div></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; 2026 ScreenQuest. Built with HTML, CSS, Bootstrap and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

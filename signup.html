@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenQuest - Sign Up</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation bar ===== -->
+  <nav class="navbar navbar-expand sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="login.html">ScreenQuest</a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link active-link" href="signup.html">Sign up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Intro ===== -->
+  <header class="intro">
+    <div class="container">
+      <h1>Start your ScreenQuest.</h1>
+      <p class="mb-0">Create an account to set goals, track usage and earn badges.</p>
+    </div>
+  </header>
+
+  <!-- ===== Sign Up Card ===== -->
+  <main class="container pb-5">
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-6 col-lg-5">
+        <div class="card box">
+          <div class="card-body p-4">
+            <h2 class="section-title mb-3">Create account</h2>
+
+            <label class="form-label" for="signupUsername">Choose a username</label>
+            <input type="text" class="form-control mb-3" id="signupUsername" placeholder="e.g. alex">
+
+            <label class="form-label" for="signupPassword">Password (at least 4 characters)</label>
+            <input type="password" class="form-control mb-3" id="signupPassword" placeholder="Enter password">
+
+            <label class="form-label" for="signupConfirm">Confirm password</label>
+            <input type="password" class="form-control mb-3" id="signupConfirm" placeholder="Repeat password">
+
+            <button class="btn btn-main w-100 mb-2" onclick="signupUser()">Sign up</button>
+
+            <div class="message msg-bad d-none" id="authMessage"></div>
+
+            <p class="small-note mt-3 mb-0 text-center">
+              Already have an account? <a href="login.html" class="text-link">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="mb-0">&copy; 2026 ScreenQuest. Built with HTML, CSS, Bootstrap and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

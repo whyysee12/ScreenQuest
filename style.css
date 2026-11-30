@@ -1,0 +1,292 @@
+/* ===== General ===== */
+body {
+  background-color: #f5f1ea;       /* warm off-white */
+  color: #1d2b2a;                  /* dark green-black text */
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;               /* full screen height so footer stays at the bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;                         /* pushes the footer down to the bottom of the screen */
+}
+
+h1, h2, h3, .stat-value, .percent-text, .navbar-brand {
+  font-family: Georgia, "Times New Roman", serif;   /* serif headings give it character */
+}
+
+section {
+  scroll-margin-top: 70px;         /* stops the sticky navbar from covering headings */
+  margin-top: 40px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background-color: #1f5c4d;
+}
+.navbar-brand {
+  color: #ffffff;
+  font-size: 1.4rem;
+}
+.navbar-brand:hover {
+  color: #ffffff;
+}
+.navbar .nav-link {
+  color: #d5e4dc;
+  padding: 8px 12px;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active-link {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.user-tag {
+  color: #d5e4dc;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border: 1px solid #d5e4dc;
+  border-radius: 14px;
+}
+
+.btn-logout {
+  background-color: transparent;
+  border: 1px solid #d5e4dc;
+  color: #ffffff;
+}
+.btn-logout:hover {
+  background-color: #ffffff;
+  color: #1f5c4d;
+}
+
+.text-link {
+  color: #1f5c4d;
+  font-weight: bold;
+}
+
+/* ===== Intro ===== */
+.intro {
+  background-color: #1f5c4d;
+  color: #ffffff;
+  padding: 10px 0 40px 0;
+}
+.intro h1 {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+.intro p {
+  color: #d5e4dc;
+  margin-bottom: 16px;
+}
+.day-tag {
+  display: inline-block;
+  border: 1px solid #d5e4dc;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.9rem;
+}
+
+/* ===== Headings and text ===== */
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+.card-heading {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.small-note {
+  color: #6b7270;
+  font-size: 0.9rem;
+}
+
+/* ===== Cards ===== */
+.box {
+  background-color: #ffffff;
+  border: 1px solid #ded8cc;
+  border-radius: 10px;
+}
+.stat-label {
+  color: #6b7270;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat-value {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.percent-text {
+  font-size: 1.5rem;
+}
+
+/* ===== Buttons and inputs ===== */
+.btn-main {
+  background-color: #1f5c4d;
+  border: 1px solid #1f5c4d;
+  color: #ffffff;
+}
+.btn-main:hover {
+  background-color: #16443a;
+  color: #ffffff;
+}
+.btn-outline-main {
+  background-color: #ffffff;
+  border: 1px solid #1f5c4d;
+  color: #1f5c4d;
+}
+.btn-outline-main:hover {
+  background-color: #1f5c4d;
+  color: #ffffff;
+}
+.form-control:focus {
+  border-color: #1f5c4d;
+  box-shadow: none;
+}
+
+/* ===== Progress bar (colour is changed by JavaScript) ===== */
+.progress {
+  height: 26px;
+  background-color: #e8e2d6;
+  border-radius: 13px;
+}
+.bar-ok   { background-color: #2f8a5f; }   /* under 80% */
+.bar-warn { background-color: #d9922b; }   /* 80% to 100% */
+.bar-over { background-color: #b8432f; }   /* goal exceeded */
+
+/* ===== Message boxes ===== */
+.message {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 5px solid #2f8a5f;
+  background-color: #eaf4ee;
+}
+.msg-warn {
+  border-left-color: #d9922b;
+  background-color: #fbf1df;
+}
+.msg-bad {
+  border-left-color: #b8432f;
+  background-color: #f8e6e2;
+}
+
+/* ===== Challenges ===== */
+.form-check-input:checked {
+  background-color: #1f5c4d;
+  border-color: #1f5c4d;
+}
+.form-check-label {
+  cursor: pointer;
+}
+.done {
+  text-decoration: line-through;
+  color: #8a918f;
+}
+
+/* ===== Weekly chart (uses flexbox) ===== */
+.week-chart {
+  display: flex;
+  gap: 8px;
+}
+.week-col {
+  flex: 1;
+  text-align: center;
+}
+.week-track {
+  height: 140px;
+  display: flex;
+  align-items: flex-end;           /* bars grow upwards from the bottom */
+  background-color: #f5f1ea;
+  border-radius: 6px;
+}
+.week-bar {
+  width: 100%;
+  height: 0%;
+  border-radius: 6px 6px 0 0;
+}
+.week-value {
+  font-size: 0.8rem;
+  height: 20px;
+}
+.week-label {
+  font-size: 0.75rem;
+  color: #6b7270;
+  margin-top: 4px;
+}
+.fill-ok   { background-color: #2f8a5f; }
+.fill-over { background-color: #b8432f; }
+
+/* ===== Badges ===== */
+.badge-box {
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 10px;
+  height: 100%;
+}
+.badge-circle {
+  width: 64px;
+  height: 64px;
+  line-height: 64px;               /* same as height, so the number sits in the middle */
+  margin: 0 auto 10px auto;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+}
+.badge-title {
+  font-weight: bold;
+}
+.badge-status {
+  font-size: 0.85rem;
+}
+.locked {
+  background-color: #ece7dd;
+  border: 2px dashed #b9b2a3;
+  color: #8a918f;
+}
+.locked .badge-circle {
+  background-color: #d9d3c6;
+  color: #8a918f;
+}
+.unlocked {
+  background-color: #ffffff;
+  border: 2px solid #d9922b;
+}
+.unlocked .badge-circle {
+  background-color: #d9922b;
+  color: #ffffff;
+}
+.unlocked .badge-status {
+  color: #a86a12;
+  font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #1d2b2a;
+  color: #b8c2bf;
+  padding: 18px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== Small screens (media query) ===== */
+@media (max-width: 576px) {
+  .intro h1 {
+    font-size: 2rem;
+  }
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+  .navbar .nav-link {
+    padding: 8px 6px;
+    font-size: 0.9rem;
+  }
+  .week-chart {
+    gap: 3px;
+  }
+  .week-value,
+  .week-label {
+    font-size: 0.65rem;
+  }
+}
